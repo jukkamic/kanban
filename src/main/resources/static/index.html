@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1>kanban</h1>
+    </header>
+
+    <main class="app-layout">
+        <section class="kanban-board">
+            <div class="kanban-column" data-status="TODO">
+                <div class="column-header">
+                    <span class="column-dot dot-amber"></span>
+                    <h2>To Do</h2>
+                    <span class="column-count" id="count-todo">0</span>
+                </div>
+                <div class="card-list" id="todo-cards"></div>
+                <button class="add-card-btn" data-status="TODO">+ add task</button>
+            </div>
+
+            <div class="kanban-column" data-status="IN_PROGRESS">
+                <div class="column-header">
+                    <span class="column-dot dot-blue"></span>
+                    <h2>In Progress</h2>
+                    <span class="column-count" id="count-inprogress">0</span>
+                </div>
+                <div class="card-list" id="inprogress-cards"></div>
+                <button class="add-card-btn" data-status="IN_PROGRESS">+ add task</button>
+            </div>
+
+            <div class="kanban-column" data-status="COMPLETE">
+                <div class="column-header">
+                    <span class="column-dot dot-green"></span>
+                    <h2>Complete</h2>
+                    <span class="column-count" id="count-complete">0</span>
+                </div>
+                <div class="card-list" id="complete-cards"></div>
+                <button class="add-card-btn" data-status="COMPLETE">+ add task</button>
+            </div>
+        </section>
+
+        <aside class="sidebar">
+            <section class="todo-section">
+                <h2>todos</h2>
+                <form class="todo-form" id="todo-form">
+                    <input type="text" id="todo-input" placeholder="add a todo..." autocomplete="off">
+                    <button type="submit">add</button>
+                </form>
+                <ul class="todo-list" id="todo-list"></ul>
+            </section>
+
+            <section class="notes-section">
+                <h2>notes</h2>
+                <div class="notes-list" id="notes-list"></div>
+                <form class="note-form" id="note-form">
+                    <input type="text" id="note-title-input" placeholder="title" autocomplete="off">
+                    <textarea id="note-content-input" placeholder="write something..." rows="3"></textarea>
+                    <button type="submit" id="note-submit-btn">save note</button>
+                </form>
+            </section>
+        </aside>
+    </main>
+
+    <div class="modal-overlay" id="task-modal" style="display:none;">
+        <div class="modal">
+            <h3>new task</h3>
+            <form id="task-form">
+                <input type="text" id="task-title-input" placeholder="task title" required autocomplete="off">
+                <textarea id="task-desc-input" placeholder="description (optional)" rows="3"></textarea>
+                <input type="hidden" id="task-status-input">
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" id="task-cancel">cancel</button>
+                    <button type="submit" class="btn-primary">create</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.7/Sortable.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

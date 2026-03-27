@@ -1,0 +1,26 @@
+{
+  "name": "Java 21 + Claude",
+  "image": "mcr.microsoft.com/devcontainers/java:21",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "lts"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "ms-azuretools.vscode-docker",
+        "vmware.vscode-spring-boot",
+        "vscjava.vscode-maven",
+        "humao.rest-client"
+      ]
+    }
+  },
+  "remoteUser": "vscode",
+  "mounts": [
+    "source=kanban-maven-repo,target=/home/vscode/.m2,type=volume",
+    "source=${localEnv:HOME}${localEnv:USERPROFILE}/.claude,target=/home/vscode/.claude,type=bind"
+  ],
+  "postCreateCommand": "npm install -g @anthropic-ai/claude-code"
+}
